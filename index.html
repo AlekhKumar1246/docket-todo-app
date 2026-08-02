@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Docket — a task list that keeps a record</title>
+  <meta name="description" content="Docket: a small, persistent task manager. Add, complete, edit, and filter entries — everything saved locally in your browser." />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='24' font-size='24'%3E%E2%98%91%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#new-entry">Skip to add entry</a>
+
+  <div class="page">
+    <header class="masthead">
+      <p class="eyebrow">Personal Task Docket</p>
+      <h1>Docket</h1>
+      <p class="lede">Keep today's list honest. Every entry is timestamped, filtered, and saved to this browser — nothing leaves your machine.</p>
+    </header>
+
+    <main class="docket">
+      <form id="add-form" class="add-bar" autocomplete="off">
+        <label for="new-entry" class="visually-hidden">New docket entry</label>
+        <input
+          type="text"
+          id="new-entry"
+          name="new-entry"
+          placeholder="Add a new entry…"
+          maxlength="140"
+          required
+        />
+        <button type="submit" class="btn btn--primary">
+          <span aria-hidden="true">+</span> Add entry
+        </button>
+      </form>
+
+      <div class="docket-controls">
+        <div class="filter-tabs" role="tablist" aria-label="Filter entries">
+          <button class="filter-tab" data-filter="all" role="tab" aria-selected="true" type="button">
+            All <span class="count" id="count-all">0</span>
+          </button>
+          <button class="filter-tab" data-filter="active" role="tab" aria-selected="false" type="button">
+            Active <span class="count" id="count-active">0</span>
+          </button>
+          <button class="filter-tab" data-filter="completed" role="tab" aria-selected="false" type="button">
+            Completed <span class="count" id="count-completed">0</span>
+          </button>
+        </div>
+      </div>
+
+      <p id="list-status" class="visually-hidden" role="status" aria-live="polite"></p>
+
+      <ul id="task-list" class="task-list"></ul>
+
+      <p id="empty-state" class="empty-state" hidden></p>
+
+      <footer class="docket-footer">
+        <p id="items-left" class="items-left">0 items left</p>
+        <button id="clear-completed" class="btn btn--ghost" type="button">Clear completed</button>
+      </footer>
+    </main>
+
+    <p class="fine-print">Stored only in this browser's local storage. Clearing site data will clear your docket.</p>
+  </div>
+
+  <template id="task-template">
+    <li class="task" data-id="">
+      <div class="task-main">
+        <button class="stamp" type="button" aria-pressed="false">
+          <svg class="stamp-check" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 12.5L9.5 18L20 6" />
+          </svg>
+        </button>
+        <span class="task-entry-no"></span>
+        <span class="task-text" tabindex="0" role="textbox" aria-readonly="true"></span>
+        <input class="task-edit-input" type="text" maxlength="140" hidden />
+      </div>
+      <div class="task-actions">
+        <button class="icon-btn edit-btn" type="button" aria-label="Edit entry">Edit</button>
+        <button class="icon-btn delete-btn" type="button" aria-label="Delete entry">Delete</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
